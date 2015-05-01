@@ -2482,7 +2482,7 @@
          * @throws {Error} If `encoding` is invalid
          * @expose
          */
-        ByteBufferPrototype.toString = function(encoding, begin, end) {
+        ByteBufferPrototype.toString2 = function(encoding, begin, end) {
             if (typeof encoding === 'undefined')
                 return "ByteBufferAB(offset="+this.offset+",markedOffset="+this.markedOffset+",limit="+this.limit+",capacity="+this.capacity()+")";
             if (typeof encoding === 'number')
@@ -3262,14 +3262,7 @@
         return ByteBuffer;
     }
 
-    /* CommonJS */ if (typeof require === 'function' && typeof module === 'object' && module && typeof exports === 'object' && exports)
-        module['exports'] = (function() {
-            var Long; try { Long = require("long"); } catch (e) {}
-            return loadByteBuffer(Long);
-        })();
-    /* AMD */ else if (typeof define === 'function' && define["amd"])
-        define("ByteBuffer", ["Long"], function(Long) { return loadByteBuffer(Long); });
-    /* Global */ else
-        (global["dcodeIO"] = global["dcodeIO"] || {})["ByteBuffer"] = loadByteBuffer(global["dcodeIO"]["Long"]);
-
+    global.ByteBuffer = loadByteBuffer();
 })(this);
+
+this.EXPORTED_SYMBOLS = ["ByteBuffer"];
